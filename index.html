@@ -54,6 +54,7 @@
         .main-container {
             display: flex;
             flex-wrap: wrap;
+            align-items: flex-start;
             max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
@@ -76,13 +77,13 @@
             flex-direction: column;
             height: 75vh;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
         }
 
         .playlist-header {
-            padding: 20px;
+            padding: 18px 20px;
             background: rgba(12, 28, 19, 0.7);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px 16px 0 0;
             font-size: 1.25rem;
             font-weight: bold;
             color: #2ecc71;
@@ -91,6 +92,83 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Khu vực tìm kiếm */
+        .search-box {
+            padding: 12px 14px 8px;
+            background: rgba(12, 28, 19, 0.45);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            color: #a8d5ba;
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 36px 10px 36px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-input::placeholder {
+            color: rgba(168, 213, 186, 0.65);
+        }
+
+        .search-input:focus {
+            border-color: #2ecc71;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+        }
+
+        .clear-search-btn {
+            position: absolute;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: #a8d5ba;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .clear-search-btn.visible {
+            display: flex;
+        }
+
+        .clear-search-btn:hover {
+            background: #2ecc71;
+            color: #1a251e;
+        }
+
+        .search-count {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: #a8d5ba;
+            text-align: right;
         }
 
         /* Danh sách cuộn */
@@ -143,6 +221,42 @@
             box-shadow: 0 4px 15px rgba(46, 204, 113, 0.2);
             color: #ffffff;
         }
+
+        /* Trạng thái không có kết quả */
+        .playlist li.empty-state {
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            padding: 32px 16px;
+            background: transparent;
+            border-left: none;
+            cursor: default;
+            color: #a8d5ba;
+            gap: 10px;
+        }
+
+        .playlist li.empty-state:hover {
+            background: transparent;
+            border-left: none;
+            transform: none;
+        }
+
+        .reset-filter-btn {
+            margin-top: 4px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #2ecc71;
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .reset-filter-btn:hover {
+            background: #2ecc71;
+            color: #1a251e;
+        }
         
         .list-number {
             background: rgba(255,255,255,0.1);
@@ -164,7 +278,7 @@
         }
 
         .tech-name {
-            flex: 1; /* Chiếm hết phần không gian còn lại để đẩy nút link sang sát mép phải */
+            flex: 1;
         }
 
         /* Nút mở tab mới */
@@ -193,6 +307,7 @@
         .video-container {
             flex: 2;
             min-width: 320px;
+            width: 100%;
             display: flex;
             flex-direction: column;
             background: rgba(12, 28, 19, 0.4);
@@ -245,8 +360,17 @@
                 flex-direction: column;
             }
             .playlist-container {
+                width: 100%;
                 max-width: 100%;
-                height: 45vh;
+                min-width: unset;
+                height: 50vh;
+            }
+            .video-container {
+                min-width: unset;
+                padding: 18px;
+            }
+            .video-title-display {
+                font-size: 1.25rem;
             }
             h1 {
                 font-size: 2rem;
@@ -258,13 +382,29 @@
 
     <header>
         <h1>Thế Phản Đòn Tự Vệ</h1>
-        <div class="subtitle">Hệ thống 27 kỹ thuật chiến đấu ứng dụng</div>
+        <div class="subtitle" id="subtitle">Hệ thống 27 kỹ thuật chiến đấu ứng dụng</div>
     </header>
 
     <div class="main-container">
         <div class="playlist-container">
             <div class="playlist-header">
                 <i class="fas fa-shield-alt"></i> Danh Sách Kỹ Thuật
+            </div>
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Tìm tên đòn thế (có hoặc không dấu)..."
+                        autocomplete="off"
+                    >
+                    <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="search-count" id="searchCount"></div>
             </div>
             <ul class="playlist" id="playlist">
                 <!-- Danh sách sẽ được tạo tự động bằng JavaScript -->
@@ -274,12 +414,13 @@
         <div class="video-container">
             <div class="video-title-display" id="currentVideoTitle">
                 <i class="fas fa-fist-raised" style="color: #2ecc71;"></i> 
-                <span>1. Phản Đòn Đá Ngang Số 2</span>
+                <span>1. Bóp Cổ Trước Số 4</span>
             </div>
             <div class="video-wrapper">
                 <!-- Iframe nhúng YouTube -->
                 <iframe id="mainPlayer" 
-                        src="https://www.youtube.com/embed/P3T0YNTADWw?rel=0" 
+                        src="https://www.youtube.com/embed/3y407elO4Ak?rel=0" 
+                        title="Trình phát video YouTube"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                         allowfullscreen>
                 </iframe>
@@ -292,94 +433,189 @@
             const playlist = document.getElementById('playlist');
             const mainPlayer = document.getElementById('mainPlayer');
             const currentVideoTitle = document.getElementById('currentVideoTitle').querySelector('span');
-            
-            // Dữ liệu 27 thế phản đòn và ID video YouTube
-            const techniques = [
-                { name: "Phản Đòn Đá Ngang Số 2", id: "P3T0YNTADWw" },
-                { name: "Phản Đòn Đá Thẳng Số 2", id: "6BBbSxlwYjg" },
-                { name: "Nắm Tay Cùng Bên Số 2", id: "H9qJGI6lLlo" },
-                { name: "Nắm Tay Khác Bên số 3", id: "fp7vHThMTMA" },
-                { name: "Nắm Tóc Sau Số 2", id: "F-2Yc-HKrrw" },
-                { name: "Nắm Cổ Áo Số 4", id: "hv4cqG1uaHU" },
-                { name: "Phản Đòn Đá Tạt số 1", id: "DIPgTHlX82Q" },
-                { name: "Nắm Tay Khác Bên Số 1", id: "IXrjfB-ibU8" },
-                { name: "Nắm Tóc Sau Số 3", id: "vjdXGwjf6Wc" },
-                { name: "Nắm Tay cùng bên số 1", id: "gNVrHia2Z2Q" },
-                { name: "Nắm Hai Tay Sau Số 1", id: "F70cEstvBU0" },
-                { name: "Phàn Đòn Đá Ngang Số 3", id: "r1w_BJ0eyoI" },
-                { name: "Phàn Đòn Đá Ngang Số 1", id: "hU71_D7G0aI" },
-                { name: "Nắm Hai Tay Sau Số 1", id: "bE3rWBFAkkc" },
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const searchCount = document.getElementById('searchCount');
+            const subtitle = document.getElementById('subtitle');
+
+            // Chuyển chuỗi tiếng Việt về không dấu, chữ thường để hỗ trợ tìm kiếm linh hoạt
+            function removeVietnameseTones(str) {
+                return str
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/đ/g, 'd')
+                    .replace(/Đ/g, 'D')
+                    .toLowerCase();
+            }
+
+            // Dữ liệu 27 thế phản đòn và ID video YouTube (đã chuẩn hóa chính tả & sắp xếp A -> Z)
+            const rawTechniques = [
                 { name: "Bóp Cổ Trước Số 4", id: "3y407elO4Ak" },
-                { name: "Phản Đòn Đá Thẳng Số 1", id: "wxgQbZWRt8k" },
+                { name: "Nắm Cổ Áo Số 4", id: "hv4cqG1uaHU" },
+                { name: "Nắm Cổ Áo Số 5", id: "FoZ9sgUqqD4" },
+                // Lưu ý: 2 mục bên dưới đang trùng tên nhưng khác ID video
+                { name: "Nắm Hai Tay Sau Số 1", id: "F70cEstvBU0" },
+         //       { name: "Nắm Hai Tay Sau Số 1", id: "bE3rWBFAkkc" },
+                { name: "Nắm Hai Tay Số 1", id: "rk-TL2HHqW0" },
+                { name: "Nắm Hai Tay Trước Số 2", id: "yI5UU4wMMBQ" },
+                { name: "Nắm Tay Cùng Bên Số 1", id: "gNVrHia2Z2Q" },
+                { name: "Nắm Tay Cùng Bên Số 2", id: "H9qJGI6lLlo" },
                 { name: "Nắm Tay Cùng Bên Số 3", id: "t31SJYnYF2I" },
+                { name: "Nắm Tay Khác Bên Số 1", id: "IXrjfB-ibU8" },
+                { name: "Nắm Tay Khác Bên Số 2", id: "n4JQS7rorkU" },
+                { name: "Nắm Tay Khác Bên Số 3", id: "fp7vHThMTMA" },
+                { name: "Nắm Tóc Sau Số 2", id: "F-2Yc-HKrrw" },
+                { name: "Nắm Tóc Sau Số 3", id: "vjdXGwjf6Wc" },
+                { name: "Nắm Tóc Sau Số 4", id: "flNQFCyTIgg" },
+                { name: "Phản Đòn Đá Ngang Số 1", id: "hU71_D7G0aI" },
+                { name: "Phản Đòn Đá Ngang Số 2", id: "P3T0YNTADWw" },
+                { name: "Phản Đòn Đá Ngang Số 3", id: "r1w_BJ0eyoI" },
+                { name: "Phản Đòn Đá Tạt Số 1", id: "DIPgTHlX82Q" },
+                { name: "Phản Đòn Đá Tạt Số 2", id: "GpBD8oefXk4" },
                 { name: "Phản Đòn Đá Tạt Số 3", id: "KL1E0EpYH1U" },
                 { name: "Phản Đòn Đá Tạt Số 4", id: "1qTLNeVm5ks" },
-                { name: "Nắm Cổ áo số 5", id: "FoZ9sgUqqD4" },
-                { name: "Nắm Hai Tay Số 1", id: "rk-TL2HHqW0" },
-                { name: "Nắm Tay Khác Bên Số 2", id: "n4JQS7rorkU" },
-                { name: "Phản Đòn Đá Thẳng Số 3", id: "zzmc4IrZU38" },
                 { name: "Phản Đòn Đá Tạt Số 5", id: "pEFKCZjJEKg" },
-                { name: "Nắm Hai Tay Trước số 2", id: "yI5UU4wMMBQ" },
-                { name: "Phàn Đòn Đá Tạt Số 2", id: "GpBD8oefXk4" },
-                { name: "Nắm Tóc Sau Số 4", id: "flNQFCyTIgg" }
+                { name: "Phản Đòn Đá Thẳng Số 1", id: "wxgQbZWRt8k" },
+                { name: "Phản Đòn Đá Thẳng Số 2", id: "6BBbSxlwYjg" },
+                { name: "Phản Đòn Đá Thẳng Số 3", id: "zzmc4IrZU38" }
             ];
 
-            // Render danh sách
-            techniques.forEach((tech, index) => {
-                const stt = index + 1;
-                const li = document.createElement('li');
-                
-                // Số thứ tự
-                const numberDiv = document.createElement('div');
-                numberDiv.className = 'list-number';
-                numberDiv.textContent = stt;
-                li.appendChild(numberDiv);
-                
-                // Tên thế võ
-                const textSpan = document.createElement('span');
-                textSpan.className = 'tech-name';
-                textSpan.textContent = tech.name;
-                li.appendChild(textSpan);
+            // Tự động sắp xếp theo bảng chữ cái tiếng Việt (giúp sau này thêm bài mới vẫn luôn đúng thứ tự)
+            const techniques = rawTechniques
+                .map(tech => ({ ...tech, name: tech.name.trim() }))
+                .sort((a, b) => a.name.localeCompare(b.name, 'vi', { numeric: true }))
+                .map((tech, index) => ({
+                    ...tech,
+                    stt: index + 1,
+                    searchText: removeVietnameseTones(`${index + 1} ${tech.name}`)
+                }));
 
-                // Nút liên kết mở YouTube bên ngoài
-                const externalLink = document.createElement('a');
-                externalLink.href = `https://youtu.be/${tech.id}`;
-                externalLink.target = "_blank";
-                externalLink.className = "external-link-btn";
-                externalLink.title = "Mở video trong tab/ứng dụng mới";
-                externalLink.innerHTML = '<i class="fas fa-external-link-alt"></i>';
-                
-                // Bắt buộc thêm e.stopPropagation() để không kích hoạt nhầm lệnh đổi iframe của thẻ li
-                externalLink.addEventListener('click', function(e) {
-                    e.stopPropagation();
+            // Cập nhật phụ đề tự động theo tổng số bài
+            subtitle.textContent = `Hệ thống ${techniques.length} kỹ thuật chiến đấu ứng dụng`;
+
+            // Theo dõi video đang chọn theo ID để không bị lệch khi lọc tìm kiếm
+            let selectedVideoId = techniques[0].id;
+            currentVideoTitle.textContent = `${techniques[0].stt}. ${techniques[0].name}`;
+            if (!mainPlayer.src.includes(techniques[0].id)) {
+                mainPlayer.src = `https://www.youtube.com/embed/${techniques[0].id}?rel=0`;
+            }
+
+            // Hàm chọn và phát video
+            function selectTechnique(tech, autoplay = true) {
+                selectedVideoId = tech.id;
+
+                document.querySelectorAll('.playlist li').forEach(item => {
+                    item.classList.toggle('active', item.dataset.id === selectedVideoId);
                 });
-                
-                li.appendChild(externalLink);
 
-                // Set active cho item đầu tiên
-                if (index === 0) {
-                    li.classList.add('active');
+                currentVideoTitle.textContent = `${tech.stt}. ${tech.name}`;
+                mainPlayer.src = `https://www.youtube.com/embed/${tech.id}?${autoplay ? 'autoplay=1&' : ''}rel=0`;
+            }
+
+            // Hàm hiển thị danh sách theo từ khóa tìm kiếm
+            function renderPlaylist(query = '') {
+                const trimmedQuery = query.trim();
+                const keywords = removeVietnameseTones(trimmedQuery).split(/\s+/).filter(Boolean);
+
+                clearSearchBtn.classList.toggle('visible', query.length > 0);
+
+                const filtered = keywords.length === 0
+                    ? techniques
+                    : techniques.filter(tech => keywords.every(kw => tech.searchText.includes(kw)));
+
+                if (keywords.length === 0) {
+                    searchCount.textContent = `Hiển thị tất cả ${techniques.length} kỹ thuật (A → Z)`;
+                } else {
+                    searchCount.textContent = `Tìm thấy ${filtered.length} / ${techniques.length} kỹ thuật`;
                 }
 
-                // Xử lý sự kiện click trên từng mục để tải vào trình phát iframe
-                li.addEventListener('click', function() {
-                    // Xóa class active ở các li khác
-                    document.querySelectorAll('.playlist li').forEach(item => {
-                        item.classList.remove('active');
+                playlist.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    const emptyLi = document.createElement('li');
+                    emptyLi.className = 'empty-state';
+                    emptyLi.innerHTML = `
+                        <i class="fas fa-search" style="font-size: 1.5rem; opacity: 0.6;"></i>
+                        <span>Không tìm thấy đòn thế phù hợp.</span>
+                    `;
+                    const resetBtn = document.createElement('button');
+                    resetBtn.type = 'button';
+                    resetBtn.className = 'reset-filter-btn';
+                    resetBtn.textContent = 'Hiện lại tất cả';
+                    resetBtn.addEventListener('click', function() {
+                        searchInput.value = '';
+                        renderPlaylist('');
+                        searchInput.focus();
                     });
-                    
-                    // Thêm class active cho li được chọn
-                    this.classList.add('active');
+                    emptyLi.appendChild(resetBtn);
+                    playlist.appendChild(emptyLi);
+                    return;
+                }
 
-                    // Đổi tiêu đề
-                    currentVideoTitle.textContent = `${stt}. ${tech.name}`;
+                filtered.forEach(tech => {
+                    const li = document.createElement('li');
+                    li.dataset.id = tech.id;
 
-                    // Đổi link YouTube iframe (thêm autoplay=1 để tự động phát khi bấm)
-                    mainPlayer.src = `https://www.youtube.com/embed/${tech.id}?autoplay=1&rel=0`;
+                    // Số thứ tự gốc theo bảng chữ cái
+                    const numberDiv = document.createElement('div');
+                    numberDiv.className = 'list-number';
+                    numberDiv.textContent = tech.stt;
+                    li.appendChild(numberDiv);
+
+                    // Tên thế võ
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'tech-name';
+                    textSpan.textContent = tech.name;
+                    li.appendChild(textSpan);
+
+                    // Nút liên kết mở YouTube bên ngoài
+                    const externalLink = document.createElement('a');
+                    externalLink.href = `https://youtu.be/${tech.id}`;
+                    externalLink.target = '_blank';
+                    externalLink.rel = 'noopener noreferrer';
+                    externalLink.className = 'external-link-btn';
+                    externalLink.title = 'Mở video trong tab/ứng dụng mới';
+                    externalLink.innerHTML = '<i class="fas fa-external-link-alt"></i>';
+
+                    // Ngăn sự kiện click lan lên thẻ li
+                    externalLink.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                    });
+
+                    li.appendChild(externalLink);
+
+                    if (tech.id === selectedVideoId) {
+                        li.classList.add('active');
+                    }
+
+                    li.addEventListener('click', function() {
+                        selectTechnique(tech, true);
+                    });
+
+                    playlist.appendChild(li);
                 });
+            }
 
-                playlist.appendChild(li);
+            // Bắt sự kiện tìm kiếm
+            searchInput.addEventListener('input', function() {
+                renderPlaylist(this.value);
             });
+
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    this.value = '';
+                    renderPlaylist('');
+                }
+            });
+
+            clearSearchBtn.addEventListener('click', function() {
+                searchInput.value = '';
+                renderPlaylist('');
+                searchInput.focus();
+            });
+
+            // Khởi tạo danh sách lần đầu
+            renderPlaylist('');
         });
     </script>
 </body>
